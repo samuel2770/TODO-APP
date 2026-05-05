@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> — TaskFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="dashboard-page">
+
+  <!-- Top navigation bar -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="/todos" class="navbar-brand">
+        <span class="brand-mark-sm">✦</span>
+        TaskFlow
+      </a>
+
+      <div class="navbar-right">
+        <span class="navbar-user">
+          <span class="user-avatar"><%= username.charAt(0).toUpperCase() %></span>
+          <%= username %>
+        </span>
+
+        <form action="/auth/logout" method="POST" style="display:inline;">
+          <button type="submit" class="btn btn-ghost btn-sm">Sign out</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <div class="dashboard-inner">
+
+      <!-- Page header with stats -->
+      <div class="page-header">
+        <div class="page-header-text">
+          <h1 class="page-title">My Tasks</h1>
+          <p class="page-date"><%= new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) %></p>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-pill pending-pill">
+            <span class="stat-num"><%= pendingCount %></span>
+            <span class="stat-label">pending</span>
+          </div>
+          <div class="stat-pill completed-pill">
+            <span class="stat-num"><%= completedCount %></span>
+            <span class="stat-label">done</span>
+          </div>
+        </div>
+      </div>
+
+
+
+      <!-- Add new task form -->
+      <div class="add-task-card">
+        <h2 class="section-label">Add a task</h2>
+        <form action="/todos" method="POST" class="add-form">
+          <div class="add-row">
+            <input
+              type="text"
+              name="title"
+              class="form-input add-input"
+              placeholder="What needs to be done?"
+              maxlength="200"
+              required
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-primary add-btn">Add</button>
+          </div>
+
+          <div class="add-expand">
+            <button type="button" class="expand-toggle" onclick="toggleDescription(this)">
+              + Add description
+            </button>
+            <textarea
+              name="description"
+              id="taskDescription"
+              class="form-input description-input hidden"
+              placeholder="Optional details..."
+              maxlength="1000"
+              rows="2"
+            ></textarea>
+          </div>
+        </form>
+      </div>
+
+      <!-- Filter tabs -->
+      <div class="filter-tabs">
+        <a href="/todos" class="filter-tab <%= filter === 'all' ? 'active' : '' %>">
+          All
+        </a>
+        <a href="/todos?filter=pending" class="filter-tab <%= filter === 'pending' ? 'active' : '' %>">
+          Pending
+        </a>
+        <a href="/todos?filter=completed" class="filter-tab <%= filter === 'completed' ? 'active' : '' %>">
+          Completed
+        </a>
+      </div>
+
+      <!-- Task list -->
+      <div class="task-list">
+        <% if (tasks.length === 0) { %>
+          <div class="empty-state">
+            <div class="empty-icon">○</div>
+            <p class="empty-title">
+              <% if (filter === 'completed') { %>
+                No completed tasks yet
+              <% } else if (filter === 'pending') { %>
+                No pending tasks — you're all caught up!
+              <% } else { %>
+                No tasks yet — add one above
+              <% } %>
+            </p>
+          </div>
+        <% } else { %>
+          <% tasks.forEach(function(task) { %>
+            <div class="task-item task-<%= task.status %>">
+              <div class="task-left">
+                <!-- Checkbox button -->
+                <% if (task.status === 'pending') { %>
+                  <form action="/todos/<%= task._id %>/complete" method="POST">
+                    <button type="submit" class="check-btn" title="Mark as complete" aria-label="Complete task">
+                      <span class="check-circle"></span>
+                    </button>
+                  </form>
+                <% } else { %>
+                  <form action="/todos/<%= task._id %>/restore" method="POST">
+                    <button type="submit" class="check-btn check-done" title="Mark as pending" aria-label="Restore task">
+                      <span class="check-circle">✓</span>
+                    </button>
+                  </form>
+                <% } %>
+              </div>
+
+              <div class="task-body">
+                <p class="task-title"><%= task.title %></p>
+                <% if (task.description) { %>
+                  <p class="task-description"><%= task.description %></p>
+                <% } %>
+                <span class="task-date">
+                  <%= new Date(task.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) %>
+                </span>
+              </div>
+
+              <div class="task-right">
+                <form action="/todos/<%= task._id %>/delete" method="POST">
+                  <button type="submit" class="delete-btn" title="Delete task" aria-label="Delete task"
+                    onclick="return confirm('Delete this task?')">
+                    ✕
+                  </button>
+                </form>
+              </div>
+            </div>
+          <% }); %>
+        <% } %>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

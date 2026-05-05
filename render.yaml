@@ -1,0 +1,18 @@
+# Render deployment configuration
+# Deploy at: https://render.com/docs/web-services
+
+services:
+  - type: web
+    name: taskflow-todo-app
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false       # You set this manually in the Render dashboard
+      - key: SESSION_SECRET
+        generateValue: true  # Render generates a secure random value
+      - key: PORT
+        value: 10000

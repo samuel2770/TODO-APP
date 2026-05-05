@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> — TaskFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="auth-page">
+
+  <div class="auth-container">
+    <div class="auth-brand">
+      <div class="brand-mark">✦</div>
+      <h1 class="brand-name">TaskFlow</h1>
+      <p class="brand-tagline">Get things done, your way.</p>
+    </div>
+
+    <div class="auth-card">
+      <h2 class="auth-title">Create your account</h2>
+      <p class="auth-sub">Free forever. No credit card needed.</p>
+
+      <% if (error) { %>
+        <div class="alert alert-error">
+          <span class="alert-icon">!</span>
+          <%= error %>
+        </div>
+      <% } %>
+
+      <form action="/auth/signup" method="POST" class="auth-form">
+        <div class="form-field">
+          <label for="username" class="form-label">
+            Username
+            <span class="form-hint">Letters, numbers, _ and - only</span>
+          </label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            class="form-input"
+            value="<%= username %>"
+            placeholder="your_username"
+            autocomplete="username"
+            minlength="3"
+            maxlength="30"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="password" class="form-label">Password
+            <span class="form-hint">Min 6 characters</span>
+          </label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-input"
+            placeholder="••••••••"
+            autocomplete="new-password"
+            minlength="6"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="confirmPassword" class="form-label">Confirm Password</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            name="confirmPassword"
+            class="form-input"
+            placeholder="••••••••"
+            autocomplete="new-password"
+            minlength="6"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+      </form>
+
+      <p class="auth-footer-text">
+        Already have an account?
+        <a href="/auth/login" class="auth-link">Sign in →</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="auth-illustration" aria-hidden="true">
+    <div class="floating-card card-1">
+      <div class="fc-dot"></div>
+      <div class="fc-line long"></div>
+    </div>
+    <div class="floating-card card-2">
+      <div class="fc-dot done"></div>
+      <div class="fc-line medium"></div>
+    </div>
+    <div class="floating-card card-3">
+      <div class="fc-dot"></div>
+      <div class="fc-line short"></div>
+    </div>
+  </div>
+
+</body>
+</html>

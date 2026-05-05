@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> — TaskFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="auth-page">
+
+  <div class="auth-container">
+    <div class="auth-brand">
+      <div class="brand-mark">✦</div>
+      <h1 class="brand-name">TaskFlow</h1>
+      <p class="brand-tagline">Your tasks, beautifully organized.</p>
+    </div>
+
+    <div class="auth-card">
+      <h2 class="auth-title">Welcome back</h2>
+      <p class="auth-sub">Sign in to continue to your tasks</p>
+
+      <% if (error) { %>
+        <div class="alert alert-error">
+          <span class="alert-icon">!</span>
+          <%= error %>
+        </div>
+      <% } %>
+
+      <form action="/auth/login" method="POST" class="auth-form">
+        <div class="form-field">
+          <label for="username" class="form-label">Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            class="form-input"
+            value="<%= username %>"
+            placeholder="your_username"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="password" class="form-label">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-input"
+            placeholder="••••••••"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+      </form>
+
+      <p class="auth-footer-text">
+        Don't have an account?
+        <a href="/auth/signup" class="auth-link">Create one →</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="auth-illustration" aria-hidden="true">
+    <div class="floating-card card-1">
+      <div class="fc-dot done"></div>
+      <div class="fc-line long"></div>
+    </div>
+    <div class="floating-card card-2">
+      <div class="fc-dot"></div>
+      <div class="fc-line medium"></div>
+    </div>
+    <div class="floating-card card-3">
+      <div class="fc-dot done"></div>
+      <div class="fc-line short"></div>
+    </div>
+  </div>
+
+</body>
+</html>
